@@ -1,0 +1,12 @@
+FROM quay.io/quarkus/ubi-quarkus-native-image:22.3-java17 AS build
+COPY --chown=quarkus:quarkus . /code/
+USER quarkus
+WORKDIR /code
+RUN ./mvnw package -Pnative
+
+FROM quay.io/quarkus/quarkus-micro-image:2.0
+WORKDIR /work/
+COPY --from=build /code/target/*-runner /work/application
+EXPOSE 8080
+USER 1001
+CMD ["./application", "-Dquarkus.http.host=0.0.0.0"]

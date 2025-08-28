@@ -1,0 +1,13 @@
+{
+  "minScale": 0,
+  "maxScale": 5,
+  "target": 5,
+  "cpu": {
+    "request": "100m",
+    "limit": "500m"
+  },
+  "memory": {
+    "request": "128Mi",
+    "limit": "256Mi"
+  }
+}
